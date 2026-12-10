@@ -123,7 +123,7 @@ jobs:
 
       - name: 📤 Upload environment result artifact
         if: always()
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: run_result_${{ matrix.conf_id }}
           path: /tmp/run_result_out/run_result.json
@@ -217,7 +217,7 @@ jobs:
 
       - name: 📎 Upload HTML report
         id: upload_artifact
-        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ steps.generate.outputs.report_name }}
           path: reports/${{ steps.generate.outputs.report_name }}.html
