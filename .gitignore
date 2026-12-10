@@ -36,8 +36,6 @@ run_examplecom.sh
 node_modules/
 branchTest.yml
 branch.yml
-lighthouse/Npm_lh_report/
-lighthouse/Npm_lh_report_testlink/
 pabot_results
 .pabotsuitenames
 !.github/

@@ -1,7 +1,7 @@
 # Agent Skills & Tools Catalog
 
 **Last Updated**: May 11, 2026
-**Platform**: Testable.io (JMeter-based performance testing)
+**Platform**: Testable.io (JMeter-based API performance testing)
 
 This directory contains agent skills and local tools for automating Testable.io performance test workflows — triggering runs, retrieving and classifying failures, posting Slack reports, comparing executions, and updating benchmarks.
 

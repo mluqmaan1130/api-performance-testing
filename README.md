@@ -1,67 +1,33 @@
-# Performance Testing
+# API Performance Testing
 
-A comprehensive performance testing framework featuring automated Lighthouse testing and JMeter scripts for web application performance monitoring and analysis.
+A comprehensive API performance testing framework featuring JMeter scripts for API validation and performance monitoring.
 
 ## 🚀 Features
-
-### Lighthouse Framework
-- **Automated Performance Testing**: Daily Lighthouse audits for desktop and mobile
-- **Smart Retry Logic**: Intelligent retry mechanism with dual validation strategies
-- **Rich Reporting**: Comprehensive GitHub summaries with detailed breakdowns
-- **Slack Integration**: Automated notifications with workflow status
 
 ### Testable.io + JMeter Test Suites
 - **Regression Testing**: Automated test suites for API validation
 - **Multi-Protocol Support**: REST and WebSocket testing capabilities
 - **Data-Driven Testing**: CSV-based test data management
-- **Testable Integration**: Cloud-based performance testing support
+- **Testable Integration**: Cloud-based API performance testing support
 
-## � Repository Structure
+## 📁 Repository Structure
 
 ```
-performance-testing/
+api-performance-testing/
 ├── .github/workflows/          # GitHub Actions workflows
-│   ├── lighthouse.yml         # Lighthouse automated testing
 │   ├── testable_api_v2.yml    # API testing workflows
 │   └── testable_ws_v1.yml     # WebSocket testing workflows
-├── agent/                     # AI agent (LLM + MCP for Testable.io)
+├── .claude/                   # AI agent (LLM + MCP for Testable.io)
 │   ├── config.json           # Thresholds & severity settings
-│   ├── PROMPT.md             # Master system prompt
 │   ├── skills/               # On-demand skill files
-│   └── src/                  # Agent source code
-├── lighthouse/                # Lighthouse framework
-│   ├── calculate-scores.js    # Score calculation utilities
-│   ├── validate-thresholds.js # Threshold validation logic
-│   └── cli-*.js              # CLI wrapper scripts
-└── testable/                  # JMeter test configurations
-    ├── test_scripts/         # JMeter test files (.jmx)
-    ├── test_config/          # Execution configurations
-    └── test_data/            # CSV test data files
+│   └── tools/                # Helper scripts
+├── scripts/                   # Testable.io & Slack helper scripts
+├── testable/                  # JMeter test configurations
+│   ├── test_scripts/         # JMeter test files (.jmx)
+│   ├── test_config/          # Execution configurations
+│   └── test_data/            # CSV test data files
+└── tests/                     # Node test suite
 ```
-
-## �🔧 Lighthouse Framework
-
-### Performance Thresholds
-
-| Platform | Performance | Accessibility | Best Practices | SEO |
-| -------- | ----------- | ------------- | -------------- | --- |
-| Desktop  | ≥79         | ≥89           | ≥78            | ≥69 |
-| Mobile   | ≥45         | ≥89           | ≥79            | ≥69 |
-
-### How It Works
-
-1. **Initial Testing**: Runs 3 Lighthouse audits for both desktop and mobile
-2. **Threshold Validation**: Checks median scores against performance thresholds
-3. **Smart Retry**: If thresholds aren't met, runs 2 additional tests
-4. **Dual Validation**: 
-   - Standard runs: Median-based validation
-   - Retry runs: Individual run validation (any single run passing = test passes)
-5. **Reporting**: Generates comprehensive GitHub summaries and Slack notifications
-
-### Scheduling
-
-- **Automated**: Daily at 6:00 AM Malaysia Time (22:00 UTC)
-- **Manual**: Can be triggered via GitHub Actions UI
 
 ## 🧪 Testable.io + JMeter Testing
 
@@ -97,8 +63,8 @@ All JMeter-based test suites are triggered via **GitHub Actions workflow**.
 
 Here are the workflow links for quick reference:
 
-- 🔗 [V1 workflow](https://github.com/example-org/performance-testing/actions/workflows/testable_ws_v1.yml)
-- 🔗 [TMB workflow](https://github.com/example-org/performance-testing/actions/workflows/testable_ws_v1.yml)
+- 🔗 [V1 workflow](https://github.com/example-org/api-performance-testing/actions/workflows/testable_ws_v1.yml)
+- 🔗 [TMB workflow](https://github.com/example-org/api-performance-testing/actions/workflows/testable_ws_v1.yml)
 
 ### Running JMeter Tests Locally
 
@@ -123,23 +89,11 @@ jmeter -t testable/test_scripts/v2/core_regression.jmx
 
 ## 📊 Monitoring & Reporting
 
-### Lighthouse Reports
-- **GitHub Step Summary**: Rich markdown tables with detailed metrics
-- **Artifact Storage**: HTML and JSON reports preserved for analysis
-- **Slack Notifications**: Real-time alerts with pass/fail status
-
 ### Adding New Tests
 
-- **Lighthouse**: Modify thresholds in `lighthouse/validate-thresholds.js`
 - **JMeter**: Create new `.jmx` files in `testable/test_scripts/`
 
-## � Performance Benchmarks
-
-### Typical Results
-- **Desktop Performance**: 75-85 (Target: ≥79)
-- **Mobile Performance**: 40-50 (Target: ≥45)
-- **Accessibility**: 85-95 (Target: ≥89)
-- **Best Practices**: 80-90 (Target: ≥80)
+## 📈 Performance Benchmarks
 
 ### Load Testing Baselines
 - **API Response Time**: <200ms (95th percentile)

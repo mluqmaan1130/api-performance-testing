@@ -129,7 +129,7 @@ The V1 WSS JMeter tests are triggered via GitHub Actions using the **Testable.io
 
 🔗 Workflow file: [`.github/workflows/testable_ws_v1.yml`](../.github/workflows/testable_ws_v1.yml)
 
-🔗 Run it: [Testable.io V1 Performance Tests — Actions](https://github.com/example-org/performance-testing/actions/workflows/testable_ws_v1.yml)
+🔗 Run it: [Testable.io V1 Performance Tests — Actions](https://github.com/example-org/api-performance-testing/actions/workflows/testable_ws_v1.yml)
 
 ### How it works
 
