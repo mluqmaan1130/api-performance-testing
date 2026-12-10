@@ -1,4 +1,4 @@
-name: Lighthouse V2
+name: Lighthouse
 
 run-name: LH - ${{ github.event.inputs.target_url || 'https://staging.example.com' }}
 
@@ -50,16 +50,16 @@ jobs:
           lighthouse $TARGET_URL --output=html --output=json --output-path=./lighthouse-staging-desktop-run3 --preset=desktop --max-wait-for-load=10000 --chrome-flags="--no-sandbox --headless --disable-gpu"
 
       - name: Calculate median scores (Desktop)
-        run: node lighthouseV2/cli-calculate-scores.js lighthouse-staging-desktop desktop 3
+        run: node lighthouse/cli-calculate-scores.js lighthouse-staging-desktop desktop 3
 
       - name: Validate Desktop Performance Thresholds
         id: desktop-validation
         run: |
           # Run validation and display results (allow failure to continue)
-          node lighthouseV2/cli-validate-thresholds.js lighthouse-staging-desktop desktop 3 || true
+          node lighthouse/cli-validate-thresholds.js lighthouse-staging-desktop desktop 3 || true
           
           # Determine retry status for step output
-          NEEDS_RETRY=$(node lighthouseV2/cli-check-retry.js lighthouse-staging-desktop desktop)
+          NEEDS_RETRY=$(node lighthouse/cli-check-retry.js lighthouse-staging-desktop desktop)
           echo "needs_retry=$NEEDS_RETRY" >> $GITHUB_OUTPUT
 
       - name: Run Lighthouse on staging.example.com (Desktop) - Run 4 (Retry)
@@ -74,7 +74,7 @@ jobs:
 
       - name: Recalculate Desktop Scores with All 5 Runs
         if: steps.desktop-validation.outputs.needs_retry == 'true'
-        run: node lighthouseV2/cli-calculate-scores.js lighthouse-staging-desktop desktop 5
+        run: node lighthouse/cli-calculate-scores.js lighthouse-staging-desktop desktop 5
 
       - name: Final Desktop Threshold Validation
         if: always()
@@ -82,10 +82,10 @@ jobs:
           # Check if retry runs exist and use appropriate validation
           if [ -f "./lighthouse-staging-desktop-run4.report.json" ] || [ -f "./lighthouse-staging-desktop-run5.report.json" ]; then
             echo "Retry runs detected - using median validation across all 5 runs..."
-            node lighthouseV2/cli-validate-retry-runs.js lighthouse-staging-desktop desktop
+            node lighthouse/cli-validate-retry-runs.js lighthouse-staging-desktop desktop
           else
             echo "No retry runs - using standard median validation with 3 runs..."
-            node lighthouseV2/cli-validate-thresholds.js lighthouse-staging-desktop desktop 3
+            node lighthouse/cli-validate-thresholds.js lighthouse-staging-desktop desktop 3
           fi
 
       - name: Upload Lighthouse reports (Desktop)
@@ -208,16 +208,16 @@ jobs:
           lighthouse $TARGET_URL --output=html --output=json --output-path=./lighthouse-staging-mobile-run3 --form-factor=mobile --max-wait-for-load=10000 --chrome-flags="--no-sandbox --headless --disable-gpu"
 
       - name: Calculate median scores (Mobile)
-        run: node lighthouseV2/cli-calculate-scores.js lighthouse-staging-mobile mobile 3
+        run: node lighthouse/cli-calculate-scores.js lighthouse-staging-mobile mobile 3
 
       - name: Validate Mobile Performance Thresholds
         id: mobile-validation
         run: |
           # Run validation and display results (allow failure to continue)
-          node lighthouseV2/cli-validate-thresholds.js lighthouse-staging-mobile mobile 3 || true
+          node lighthouse/cli-validate-thresholds.js lighthouse-staging-mobile mobile 3 || true
           
           # Determine retry status for step output
-          NEEDS_RETRY=$(node lighthouseV2/cli-check-retry.js lighthouse-staging-mobile mobile)
+          NEEDS_RETRY=$(node lighthouse/cli-check-retry.js lighthouse-staging-mobile mobile)
           echo "needs_retry=$NEEDS_RETRY" >> $GITHUB_OUTPUT
 
       - name: Run Lighthouse on staging.example.com (Mobile) - Run 4 (Retry)
@@ -232,7 +232,7 @@ jobs:
 
       - name: Recalculate Mobile Scores with All 5 Runs
         if: steps.mobile-validation.outputs.needs_retry == 'true'
-        run: node lighthouseV2/cli-calculate-scores.js lighthouse-staging-mobile mobile 5
+        run: node lighthouse/cli-calculate-scores.js lighthouse-staging-mobile mobile 5
 
       - name: Final Mobile Threshold Validation
         if: always()
@@ -240,10 +240,10 @@ jobs:
           # Check if retry runs exist and use appropriate validation
           if [ -f "./lighthouse-staging-mobile-run4.report.json" ] || [ -f "./lighthouse-staging-mobile-run5.report.json" ]; then
             echo "Retry runs detected - using median validation across all 5 runs..."
-            node lighthouseV2/cli-validate-retry-runs.js lighthouse-staging-mobile mobile
+            node lighthouse/cli-validate-retry-runs.js lighthouse-staging-mobile mobile
           else
             echo "No retry runs - using standard median validation with 3 runs..."
-            node lighthouseV2/cli-validate-thresholds.js lighthouse-staging-mobile mobile 3
+            node lighthouse/cli-validate-thresholds.js lighthouse-staging-mobile mobile 3
           fi
 
       - name: Upload Lighthouse reports (Mobile)

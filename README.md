@@ -1,10 +1,10 @@
-# Performance Testing Hub
+# Performance Testing
 
-A comprehensive performance testing framework featuring automated Lighthouse V2 testing and JMeter scripts for web application performance monitoring and analysis.
+A comprehensive performance testing framework featuring automated Lighthouse testing and JMeter scripts for web application performance monitoring and analysis.
 
 ## 🚀 Features
 
-### Lighthouse V2 Framework
+### Lighthouse Framework
 - **Automated Performance Testing**: Daily Lighthouse audits for desktop and mobile
 - **Smart Retry Logic**: Intelligent retry mechanism with dual validation strategies
 - **Rich Reporting**: Comprehensive GitHub summaries with detailed breakdowns
@@ -19,9 +19,9 @@ A comprehensive performance testing framework featuring automated Lighthouse V2 
 ## � Repository Structure
 
 ```
-performance-testing-hub/
+performance-testing/
 ├── .github/workflows/          # GitHub Actions workflows
-│   ├── lighthouse_v2.yml      # Lighthouse V2 automated testing
+│   ├── lighthouse.yml         # Lighthouse automated testing
 │   ├── testable_api_v2.yml    # API testing workflows
 │   └── testable_ws_v1.yml     # WebSocket testing workflows
 ├── agent/                     # AI agent (LLM + MCP for Testable.io)
@@ -29,7 +29,7 @@ performance-testing-hub/
 │   ├── PROMPT.md             # Master system prompt
 │   ├── skills/               # On-demand skill files
 │   └── src/                  # Agent source code
-├── lighthouseV2/              # Lighthouse V2 framework
+├── lighthouse/                # Lighthouse framework
 │   ├── calculate-scores.js    # Score calculation utilities
 │   ├── validate-thresholds.js # Threshold validation logic
 │   └── cli-*.js              # CLI wrapper scripts
@@ -39,7 +39,7 @@ performance-testing-hub/
     └── test_data/            # CSV test data files
 ```
 
-## �🔧 Lighthouse V2 Framework
+## �🔧 Lighthouse Framework
 
 ### Performance Thresholds
 
@@ -97,8 +97,8 @@ All JMeter-based test suites are triggered via **GitHub Actions workflow**.
 
 Here are the workflow links for quick reference:
 
-- 🔗 [V1 workflow](https://github.com/example-org/performance-testing-hub/actions/workflows/testable_ws_v1.yml)
-- 🔗 [TMB workflow](https://github.com/example-org/performance-testing-hub/actions/workflows/testable_ws_v1.yml)
+- 🔗 [V1 workflow](https://github.com/example-org/performance-testing/actions/workflows/testable_ws_v1.yml)
+- 🔗 [TMB workflow](https://github.com/example-org/performance-testing/actions/workflows/testable_ws_v1.yml)
 
 ### Running JMeter Tests Locally
 
@@ -130,7 +130,7 @@ jmeter -t testable/test_scripts/v2/core_regression.jmx
 
 ### Adding New Tests
 
-- **Lighthouse**: Modify thresholds in `lighthouseV2/validate-thresholds.js`
+- **Lighthouse**: Modify thresholds in `lighthouse/validate-thresholds.js`
 - **JMeter**: Create new `.jmx` files in `testable/test_scripts/`
 
 ## � Performance Benchmarks
