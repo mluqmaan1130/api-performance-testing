@@ -1,0 +1,19 @@
+{
+    "testable": {
+        "failure_threshold": {
+            "failure_threshold_percent": 50,
+            "description": "Per-resource failure rate threshold for reporting. Only resources where >50% of requests failed are included in the Failed Resources table."
+        },
+        "severity_thresholds": {
+            "duration_breach_high_percent": 50,
+            "duration_breach_medium_percent": 10,
+            "duration_breach_low_percent": 0,
+            "description": "Controls severity labeling for duration breaches",
+            "labels": {
+                "high": "Breach > duration_breach_high_percent over benchmark → 🟠 High severity",
+                "medium": "Breach between duration_breach_medium_percent and duration_breach_high_percent → 🟡 Medium severity",
+                "low": "Breach between duration_breach_low_percent and duration_breach_medium_percent → ⚪ Low severity (candidate for benchmark update)"
+            }
+        }
+    }
+}

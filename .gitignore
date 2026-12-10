@@ -1,0 +1,47 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# Python Log file
+*.pyc
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+#Output files
+output.xml
+report.html
+log.html
+*.pdf
+
+#ignore
+*.txt
+venv*
+run_examplecom.sh
+.vscode
+*.sh
+
+# Environment / secrets — never commit
+.env
+
+#Screenshots
+*.png
+*.jpg
+
+.idea
+.DS_Store
+.vscode/
+node_modules/
+branchTest.yml
+branch.yml
+lighthouse/Npm_lh_report/
+lighthouse/Npm_lh_report_testlink/
+pabot_results
+.pabotsuitenames
+!.github/
+!.github/CODEOWNERS.txt
+
+# Generated Testable HTML reports
+reports/

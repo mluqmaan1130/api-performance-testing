@@ -1,0 +1,11 @@
+execute_get_supported_currencies,true
+execute_post_create_wallet,true
+execute_post_generate_deposit_address,true
+
+execute_get_deposit_addresses,true
+
+execute_withdrawal,true
+execute_withdrawal_notification,true
+execute_post_withdrawal_request,true
+
+execute_deposit_notification,true

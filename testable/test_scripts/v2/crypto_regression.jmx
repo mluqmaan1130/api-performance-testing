@@ -1,0 +1,1029 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Crypto API v2">
+      <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="vus" elementType="Argument">
+            <stringProp name="Argument.name">vus</stringProp>
+            <stringProp name="Argument.value">${__P(vus)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="ramp_up_period" elementType="Argument">
+            <stringProp name="Argument.name">ramp_up_period</stringProp>
+            <stringProp name="Argument.value">${__P(ramp_up_period)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="iteration_count" elementType="Argument">
+            <stringProp name="Argument.name">iteration_count</stringProp>
+            <stringProp name="Argument.value">${__P(iteration_count)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="service_m2m_auth_url" elementType="Argument">
+            <stringProp name="Argument.name">service_m2m_auth_url</stringProp>
+            <stringProp name="Argument.value">${__P(service_m2m_auth_url)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="client_id" elementType="Argument">
+            <stringProp name="Argument.name">client_id</stringProp>
+            <stringProp name="Argument.value">${__P(client_id)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="client_secret" elementType="Argument">
+            <stringProp name="Argument.name">client_secret</stringProp>
+            <stringProp name="Argument.value">${__P(client_secret)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="test_env_url" elementType="Argument">
+            <stringProp name="Argument.name">test_env_url</stringProp>
+            <stringProp name="Argument.value">${__P(test_env_url)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="api_group_core" elementType="Argument">
+            <stringProp name="Argument.name">api_group_core</stringProp>
+            <stringProp name="Argument.value">${__P(api_group_core)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="api_group_blockchain" elementType="Argument">
+            <stringProp name="Argument.name">api_group_blockchain</stringProp>
+            <stringProp name="Argument.value">${__P(api_group_blockchain)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="tron_token_override" elementType="Argument">
+            <stringProp name="Argument.name">tron_token_override</stringProp>
+            <stringProp name="Argument.value">${__P(tron_token_override)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="use_wallet_test_data" elementType="Argument">
+            <stringProp name="Argument.name">use_wallet_test_data</stringProp>
+            <stringProp name="Argument.value">${__P(use_wallet_test_data)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="iteration_delay_ms" elementType="Argument">
+            <stringProp name="Argument.name">iteration_delay_ms</stringProp>
+            <stringProp name="Argument.value">${__P(iteration_delay_ms)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="deposit_lower_limit" elementType="Argument">
+            <stringProp name="Argument.name">deposit_lower_limit</stringProp>
+            <stringProp name="Argument.value">${__P(deposit_lower_limit)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="deposit_upper_limit" elementType="Argument">
+            <stringProp name="Argument.name">deposit_upper_limit</stringProp>
+            <stringProp name="Argument.value">${__P(deposit_upper_limit)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="post_create_wallet_failure_delay_ms" elementType="Argument">
+            <stringProp name="Argument.name">post_create_wallet_failure_delay_ms</stringProp>
+            <stringProp name="Argument.value">${__P(post_create_wallet_failure_delay_ms)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables - local" enabled="false">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="vus" elementType="Argument">
+            <stringProp name="Argument.name">vus</stringProp>
+            <stringProp name="Argument.value">1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="ramp_up_period" elementType="Argument">
+            <stringProp name="Argument.name">ramp_up_period</stringProp>
+            <stringProp name="Argument.value">1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="iteration_count" elementType="Argument">
+            <stringProp name="Argument.name">iteration_count</stringProp>
+            <stringProp name="Argument.value">5</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="service_m2m_auth_url" elementType="Argument">
+            <stringProp name="Argument.name">service_m2m_auth_url</stringProp>
+            <stringProp name="Argument.value">staging-example-m2m-auth.auth.us-east-1.amazoncognito.com</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="client_id" elementType="Argument">
+            <stringProp name="Argument.name">client_id</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="client_secret" elementType="Argument">
+            <stringProp name="Argument.name">client_secret</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="test_env_url" elementType="Argument">
+            <stringProp name="Argument.name">test_env_url</stringProp>
+            <stringProp name="Argument.value">example-app.xano.io/tenant/tjcm-dx4w-fdc2</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+            <stringProp name="Argument.desc"></stringProp>
+          </elementProp>
+          <elementProp name="api_group_core" elementType="Argument">
+            <stringProp name="Argument.name">api_group_core</stringProp>
+            <stringProp name="Argument.value">api:dZkYfKya</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="api_group_blockchain" elementType="Argument">
+            <stringProp name="Argument.name">api_group_blockchain</stringProp>
+            <stringProp name="Argument.value">api:OGEO2ZHo</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="tron_token_override" elementType="Argument">
+            <stringProp name="Argument.name">tron_token_override</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="use_wallet_test_data" elementType="Argument">
+            <stringProp name="Argument.name">use_wallet_test_data</stringProp>
+            <stringProp name="Argument.value">false</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="iteration_delay_ms" elementType="Argument">
+            <stringProp name="Argument.name">iteration_delay_ms</stringProp>
+            <stringProp name="Argument.value">1000</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="deposit_lower_limit" elementType="Argument">
+            <stringProp name="Argument.name">deposit_lower_limit</stringProp>
+            <stringProp name="Argument.value">3</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="deposit_upper_limit" elementType="Argument">
+            <stringProp name="Argument.name">deposit_upper_limit</stringProp>
+            <stringProp name="Argument.value">9</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="post_create_wallet_failure_delay_ms" elementType="Argument">
+            <stringProp name="Argument.name">post_create_wallet_failure_delay_ms</stringProp>
+            <stringProp name="Argument.value">5000</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+        <stringProp name="TestPlan.comments">Enable only when running locally</stringProp>
+      </Arguments>
+      <hashTree/>
+      <kg.apc.jmeter.config.VariablesFromCSV guiclass="kg.apc.jmeter.config.VariablesFromCSVGui" testclass="kg.apc.jmeter.config.VariablesFromCSV" testname="Load execution flags">
+        <collectionProp name="Arguments.arguments"/>
+        <stringProp name="filename">${__BeanShell(import org.apache.jmeter.services.FileServer; FileServer.getFileServer().getBaseDir();)}${__BeanShell(File.separator,)}..${__BeanShell(File.separator,)}..${__BeanShell(File.separator,)}test_config${__BeanShell(File.separator,)}v2${__BeanShell(File.separator,)}crypto${__BeanShell(File.separator,)}execution_flags.csv</stringProp>
+        <stringProp name="variablesPrefix"></stringProp>
+        <stringProp name="delimiter">,</stringProp>
+        <intProp name="skipLines">0</intProp>
+        <boolProp name="storeSysProp">false</boolProp>
+      </kg.apc.jmeter.config.VariablesFromCSV>
+      <hashTree/>
+      <kg.apc.jmeter.config.VariablesFromCSV guiclass="kg.apc.jmeter.config.VariablesFromCSVGui" testclass="kg.apc.jmeter.config.VariablesFromCSV" testname="Load median duration values">
+        <collectionProp name="Arguments.arguments"/>
+        <stringProp name="filename">${__BeanShell(import org.apache.jmeter.services.FileServer; FileServer.getFileServer().getBaseDir();)}${__BeanShell(File.separator,)}..${__BeanShell(File.separator,)}..${__BeanShell(File.separator,)}test_config${__BeanShell(File.separator,)}v2${__BeanShell(File.separator,)}crypto${__BeanShell(File.separator,)}median_1_vu.csv</stringProp>
+        <stringProp name="variablesPrefix"></stringProp>
+        <stringProp name="delimiter">,</stringProp>
+        <intProp name="skipLines">0</intProp>
+        <boolProp name="storeSysProp">false</boolProp>
+      </kg.apc.jmeter.config.VariablesFromCSV>
+      <hashTree/>
+      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="Load wallet IDs">
+        <stringProp name="filename">./../../test_data/v2/crypto/wallet_ids.csv</stringProp>
+        <stringProp name="fileEncoding"></stringProp>
+        <stringProp name="variableNames">csv_wallet_id,csv_merchant_name,csv_webhook_url,csv_blockchain,csv_currency</stringProp>
+        <boolProp name="ignoreFirstLine">true</boolProp>
+        <stringProp name="delimiter">,</stringProp>
+        <boolProp name="quotedData">true</boolProp>
+        <boolProp name="recycle">true</boolProp>
+        <boolProp name="stopThread">false</boolProp>
+        <stringProp name="shareMode">shareMode.all</stringProp>
+      </CSVDataSet>
+      <hashTree/>
+      <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Aggregate Report">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>true</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <hostname>true</hostname>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass="SimpleDataWriter" testclass="ResultCollector" testname="Simple Data Writer">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>true</responseData>
+            <samplerData>true</samplerData>
+            <xml>true</xml>
+            <fieldNames>false</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename">${__P(output_dir)}/response.jtl</stringProp>
+        <stringProp name="TestPlan.comments">Disable when running locally</stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="[Optional] error assertion - other errors">
+        <collectionProp name="Asserion.test_strings">
+          <stringProp name="-2075030518">[eE][rR][rR][oO][rR]</stringProp>
+        </collectionProp>
+        <stringProp name="Assertion.custom_message"></stringProp>
+        <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+        <boolProp name="Assertion.assume_success">false</boolProp>
+        <intProp name="Assertion.test_type">6</intProp>
+        <stringProp name="TestPlan.comments">Global error assertion for all samplers in the thread. Asserts that the response do not contain error fields as defined in the API explorer.</stringProp>
+      </ResponseAssertion>
+      <hashTree/>
+      <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="[Optional] error assertion - rate limit">
+        <collectionProp name="Asserion.test_strings">
+          <stringProp name="-2092287333">RateLimit</stringProp>
+        </collectionProp>
+        <stringProp name="Assertion.custom_message"></stringProp>
+        <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+        <boolProp name="Assertion.assume_success">false</boolProp>
+        <intProp name="Assertion.test_type">6</intProp>
+        <stringProp name="TestPlan.comments">Global error assertion for all samplers in the thread. Asserts that the response do not contain error fields as defined in the API explorer.</stringProp>
+      </ResponseAssertion>
+      <hashTree/>
+      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="setUp Thread Group">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </SetupThreadGroup>
+      <hashTree>
+        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Generate access token">
+          <collectionProp name="ModuleController.node_path">
+            <stringProp name="764597751">Test Plan</stringProp>
+            <stringProp name="1669368449">Crypto API v2</stringProp>
+            <stringProp name="-2009500365">Test Fragment - Generate access token</stringProp>
+          </collectionProp>
+        </ModuleController>
+        <hashTree/>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="set properties">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">SampleResult.setIgnore()
+
+props.put(&quot;tron_token&quot;, vars.get(&quot;tron_token&quot;))</stringProp>
+        </JSR223Sampler>
+        <hashTree/>
+      </hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="crypto v2">
+        <stringProp name="ThreadGroup.num_threads">${vus}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${ramp_up_period}</stringProp>
+        <stringProp name="ThreadGroup.duration">${test_thread_timeout}</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">false</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">${iteration_count}</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="get properties"/>
+        <hashTree>
+          <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="get properties">
+            <collectionProp name="ModuleController.node_path">
+              <stringProp name="764597751">Test Plan</stringProp>
+              <stringProp name="1669368449">Crypto API v2</stringProp>
+              <stringProp name="1244168818">Test Fragment - Get properties</stringProp>
+            </collectionProp>
+          </ModuleController>
+          <hashTree/>
+        </hashTree>
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="crypto api v2"/>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer ${tron_token}</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Response Assertion - status code">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.custom_message"></stringProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">16</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Get wallet properties">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">SampleResult.setIgnore()
+
+def csv_flag = vars.get(&quot;use_wallet_test_data&quot;)
+
+// Set client and wallets data. Defaults to the new data created. Otherwise, use from CSV file
+if (csv_flag.equalsIgnoreCase(&quot;true&quot;)) {
+	vars.put(&quot;wallet_id&quot;, vars.get(&quot;csv_wallet_id&quot;))
+	vars.put(&quot;blockchain&quot;, vars.get(&quot;csv_blockchain&quot;))
+	vars.put(&quot;currency&quot;, vars.get(&quot;csv_currency&quot;))
+}</stringProp>
+          </JSR223Sampler>
+          <hashTree/>
+          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="get_supported_currencies">
+            <stringProp name="IfController.condition">${__jexl3(&quot;${execute_get_supported_currencies}&quot; == &quot;true&quot;)}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get_supported_currencies" enabled="true">
+              <stringProp name="HTTPSampler.path">https://${test_env_url}/${api_group_core}/api/v1/currencies</stringProp>
+              <stringProp name="HTTPSampler.method">GET</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+                <collectionProp name="Arguments.arguments"/>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="get currency parameters" enabled="true">
+                <stringProp name="JSONPostProcessor.referenceNames">blockchain; currency_precision; currency</stringProp>
+                <stringProp name="JSONPostProcessor.jsonPathExprs">$.[?(@.currency == &quot;TRX&quot;)].blockchain; $.[?(@.currency == &quot;TRX&quot;)].currency_precision; $.[?(@.currency == &quot;TRX&quot;)].currency</stringProp>
+                <stringProp name="JSONPostProcessor.match_numbers">1; 1; 1</stringProp>
+                <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND; NOT_FOUND; NOT_FOUND</stringProp>
+              </JSONPostProcessor>
+              <hashTree/>
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="[Optional] JSON Assertion - Blockchain" enabled="true">
+                <stringProp name="JSON_PATH">$.[*].blockchain</stringProp>
+                <stringProp name="EXPECTED_VALUE"></stringProp>
+                <boolProp name="JSONVALIDATION">false</boolProp>
+                <boolProp name="EXPECT_NULL">false</boolProp>
+                <boolProp name="INVERT">false</boolProp>
+                <boolProp name="ISREGEX">true</boolProp>
+              </JSONPathAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="[Mandatory] get_supported_currencies - Duration Assertion" enabled="true">
+                <stringProp name="DurationAssertion.duration">${get_supported_currencies_median}</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="post_create_wallet">
+            <stringProp name="IfController.condition">${__jexl3(&quot;${execute_post_create_wallet}&quot; == &quot;true&quot;)}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="post_create_wallet">
+              <stringProp name="HTTPSampler.path">https://${test_env_url}/${api_group_core}/api/v1/wallet/create</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">{&#xd;
+	&quot;merchant_name&quot;: &quot;${merchant_name}&quot;,&#xd;
+	&quot;webhook_url&quot;: &quot;https://example.com&quot;&#xd;
+}</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="generate request parameters">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="parameters"></stringProp>
+                <stringProp name="filename"></stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">def temp_name = &quot;perfTest&quot; + System.currentTimeMillis()
+vars.put(&quot;merchant_name&quot;, temp_name)</stringProp>
+              </JSR223PreProcessor>
+              <hashTree/>
+              <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="check if error response" enabled="true">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="parameters"></stringProp>
+                <stringProp name="filename"></stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">// Get the response message of the sampler
+def responseMsg = prev.getResponseDataAsString()
+
+// Check for &apos;error&apos; (case-insensitive)
+if (responseMsg != null &amp;&amp; responseMsg.toLowerCase().contains(&quot;error&quot;)) {
+    vars.put(&quot;has_post_create_wallet_error&quot;, &quot;true&quot;)
+}
+
+log.info(&quot;DEBUG: has_post_create_wallet_error: &quot; + vars.get(&quot;has_post_create_wallet_error&quot;))</stringProp>
+              </JSR223PostProcessor>
+              <hashTree/>
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="get wallet_id" enabled="true">
+                <stringProp name="JSONPostProcessor.referenceNames">wallet_id</stringProp>
+                <stringProp name="JSONPostProcessor.jsonPathExprs">$.wallet_id</stringProp>
+                <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+                <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+              </JSONPostProcessor>
+              <hashTree/>
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="[Optional] JSON Assertion - wallet_id" enabled="true">
+                <stringProp name="JSON_PATH">$.wallet_id</stringProp>
+                <stringProp name="EXPECTED_VALUE"></stringProp>
+                <boolProp name="JSONVALIDATION">false</boolProp>
+                <boolProp name="EXPECT_NULL">false</boolProp>
+                <boolProp name="INVERT">false</boolProp>
+                <boolProp name="ISREGEX">true</boolProp>
+              </JSONPathAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="[Mandatory] post_create_wallet - Duration Assertion" enabled="true">
+                <stringProp name="DurationAssertion.duration">${post_create_wallet_median}</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="withdrawal_notification">
+            <stringProp name="IfController.condition">${__jexl3(&quot;${execute_withdrawal_notification}&quot; == &quot;true&quot;)}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
+          <hashTree>
+            <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="Load withdrawal details">
+              <stringProp name="filename">./../../test_data/v2/crypto/withdrawal_details.csv</stringProp>
+              <stringProp name="fileEncoding"></stringProp>
+              <stringProp name="variableNames">csv_wdrw_wallet_address,csv_wdrw_amount,csv_wdrw_blockchain,csv_wdrw_currency_code,csv_wdrw_status,csv_wdrw_transaction_hash,csv_wdrw_wallet_id,csv_wdrw_trace_id,csv_wdrw_request_id</stringProp>
+              <boolProp name="ignoreFirstLine">true</boolProp>
+              <stringProp name="delimiter">,</stringProp>
+              <boolProp name="quotedData">true</boolProp>
+              <boolProp name="recycle">true</boolProp>
+              <boolProp name="stopThread">false</boolProp>
+              <stringProp name="shareMode">shareMode.all</stringProp>
+            </CSVDataSet>
+            <hashTree/>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="post_withdrawal_notification">
+              <stringProp name="HTTPSampler.path">https://${test_env_url}/${api_group_blockchain}/notification</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">{&#xd;
+	&quot;address&quot;: &quot;${csv_wdrw_wallet_address}&quot;,&#xd;
+	&quot;amount&quot;: ${csv_wdrw_amount},&#xd;
+	&quot;blockchain&quot;: &quot;${csv_wdrw_blockchain}&quot;,&#xd;
+	&quot;currency_code&quot;: &quot;${csv_wdrw_currency_code}&quot;,&#xd;
+	&quot;payment_type&quot;: &quot;withdrawal&quot;,&#xd;
+	&quot;status&quot;: &quot;${csv_wdrw_status}&quot;,&#xd;
+	&quot;transaction_hash&quot;: &quot;${csv_wdrw_transaction_hash}&quot;,&#xd;
+	&quot;blockchain_time&quot;: &quot;${withdrawal_blockchain_time}&quot;,&#xd;
+	&quot;wallet_id&quot;: ${csv_wdrw_wallet_id},&#xd;
+	&quot;trace_id&quot;: &quot;${csv_wdrw_trace_id}&quot;,&#xd;
+	&quot;request_id&quot;: &quot;${csv_wdrw_request_id}&quot;&#xd;
+}</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="generate request parameters" enabled="true">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="parameters"></stringProp>
+                <stringProp name="filename"></stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+
+// Generate current time
+def nowUtc = ZonedDateTime.now(java.time.ZoneOffset.UTC)
+def timeStr = nowUtc.format(DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss&apos;Z&apos;&quot;))
+vars.put(&quot;withdrawal_blockchain_time&quot;, timeStr)</stringProp>
+              </JSR223PreProcessor>
+              <hashTree/>
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="[Optional] Response Assertion - OK" enabled="true">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="3548">ok</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.custom_message"></stringProp>
+                <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+                <boolProp name="Assertion.assume_success">false</boolProp>
+                <intProp name="Assertion.test_type">16</intProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="[Mandatory] post_withdrawal_notification - Duration Assertion" enabled="true">
+                <stringProp name="DurationAssertion.duration">${post_withdrawal_notification_median}</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="on successful post_wallet_create">
+            <stringProp name="IfController.condition">${__jexl3(&quot;${has_post_create_wallet_error}&quot;.trim() != &quot;true&quot;)}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
+          <hashTree>
+            <IfController guiclass="IfControllerPanel" testclass="IfController" testname="post_generate_deposit_address">
+              <stringProp name="IfController.condition">${__jexl3(&quot;${execute_post_generate_deposit_address}&quot; == &quot;true&quot;)}</stringProp>
+              <boolProp name="IfController.evaluateAll">false</boolProp>
+              <boolProp name="IfController.useExpression">true</boolProp>
+            </IfController>
+            <hashTree>
+              <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="post_generate_deposit_address">
+                <stringProp name="HTTPSampler.path">https://${test_env_url}/${api_group_core}/api/v1/wallet/deposit-address</stringProp>
+                <stringProp name="HTTPSampler.method">POST</stringProp>
+                <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+                <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                  <collectionProp name="Arguments.arguments">
+                    <elementProp name="" elementType="HTTPArgument">
+                      <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                      <stringProp name="Argument.value">{&#xd;
+	&quot;wallet_id&quot;: ${wallet_id},&#xd;
+	&quot;blockchain&quot;: &quot;${blockchain}&quot;,&#xd;
+	&quot;currency&quot;: &quot;${currency}&quot;&#xd;
+}</stringProp>
+                      <stringProp name="Argument.metadata">=</stringProp>
+                    </elementProp>
+                  </collectionProp>
+                </elementProp>
+              </HTTPSamplerProxy>
+              <hashTree>
+                <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="generate request parameters">
+                  <stringProp name="scriptLanguage">groovy</stringProp>
+                  <stringProp name="parameters"></stringProp>
+                  <stringProp name="filename"></stringProp>
+                  <stringProp name="cacheKey">true</stringProp>
+                  <stringProp name="script">def temp_name = &quot;perfTest&quot; + System.currentTimeMillis()
+def temp_merchant_token = java.util.UUID.randomUUID().toString()
+
+vars.put(&quot;merchant_name&quot;, temp_name)
+vars.put(&quot;merchant_token&quot;, temp_merchant_token)</stringProp>
+                </JSR223PreProcessor>
+                <hashTree/>
+                <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="get deposit_address">
+                  <stringProp name="JSONPostProcessor.referenceNames">deposit_address</stringProp>
+                  <stringProp name="JSONPostProcessor.jsonPathExprs">$.address</stringProp>
+                  <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+                  <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+                </JSONPostProcessor>
+                <hashTree/>
+                <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="[Optional] JSON Assertion - address">
+                  <stringProp name="JSON_PATH">$.address</stringProp>
+                  <stringProp name="EXPECTED_VALUE"></stringProp>
+                  <boolProp name="JSONVALIDATION">false</boolProp>
+                  <boolProp name="EXPECT_NULL">false</boolProp>
+                  <boolProp name="INVERT">false</boolProp>
+                  <boolProp name="ISREGEX">true</boolProp>
+                </JSONPathAssertion>
+                <hashTree/>
+                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="[Mandatory] post_generate_deposit_address - Duration Assertion">
+                  <stringProp name="DurationAssertion.duration">${post_generate_deposit_address_median}</stringProp>
+                </DurationAssertion>
+                <hashTree/>
+              </hashTree>
+            </hashTree>
+            <IfController guiclass="IfControllerPanel" testclass="IfController" testname="get_deposit_addresses">
+              <stringProp name="IfController.condition">${__jexl3(&quot;${execute_get_deposit_addresses}&quot; == &quot;true&quot;)}</stringProp>
+              <boolProp name="IfController.evaluateAll">false</boolProp>
+              <boolProp name="IfController.useExpression">true</boolProp>
+            </IfController>
+            <hashTree>
+              <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="get_deposit_addresses" enabled="true">
+                <stringProp name="HTTPSampler.path">https://${test_env_url}/${api_group_core}/api/v1/wallet/${wallet_id}/deposit-addresses/${blockchain}/${currency}</stringProp>
+                <stringProp name="HTTPSampler.method">GET</stringProp>
+                <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+                  <collectionProp name="Arguments.arguments"/>
+                </elementProp>
+              </HTTPSamplerProxy>
+              <hashTree>
+                <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="[Optional] JSON Assertion - address" enabled="true">
+                  <stringProp name="JSON_PATH">$.results.address</stringProp>
+                  <stringProp name="EXPECTED_VALUE"></stringProp>
+                  <boolProp name="JSONVALIDATION">false</boolProp>
+                  <boolProp name="EXPECT_NULL">false</boolProp>
+                  <boolProp name="INVERT">false</boolProp>
+                  <boolProp name="ISREGEX">true</boolProp>
+                </JSONPathAssertion>
+                <hashTree/>
+                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="[Mandatory] get_deposit_addresses - Duration Assertion" enabled="true">
+                  <stringProp name="DurationAssertion.duration">${get_deposit_addresses_median}</stringProp>
+                </DurationAssertion>
+                <hashTree/>
+              </hashTree>
+            </hashTree>
+            <IfController guiclass="IfControllerPanel" testclass="IfController" testname="deposit_notification">
+              <stringProp name="IfController.condition">${__jexl3(&quot;${execute_deposit_notification}&quot; == &quot;true&quot;)}</stringProp>
+              <boolProp name="IfController.evaluateAll">false</boolProp>
+              <boolProp name="IfController.useExpression">true</boolProp>
+            </IfController>
+            <hashTree>
+              <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="post_deposit_notification">
+                <stringProp name="HTTPSampler.path">https://${test_env_url}/${api_group_blockchain}/notification</stringProp>
+                <stringProp name="HTTPSampler.method">POST</stringProp>
+                <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+                <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                  <collectionProp name="Arguments.arguments">
+                    <elementProp name="" elementType="HTTPArgument">
+                      <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                      <stringProp name="Argument.value">{&#xd;
+	&quot;address&quot;: &quot;${deposit_address}&quot;,&#xd;
+	&quot;currency_code&quot;: &quot;${currency}&quot;,&#xd;
+	&quot;payment_type&quot;: &quot;deposit&quot;,&#xd;
+	&quot;blockchain&quot;: &quot;${blockchain}&quot;,&#xd;
+	&quot;amount&quot;: &quot;${deposit_amount}&quot;,&#xd;
+	&quot;status&quot;: &quot;CONFIRMED&quot;,&#xd;
+	&quot;transaction_hash&quot;: &quot;${deposit_transaction_hash}&quot;,&#xd;
+	&quot;trace_id&quot;: &quot;${deposit_trace_id}&quot;,&#xd;
+	&quot;blockchain_time&quot;: &quot;${deposit_blockchain_time}&quot;&#xd;
+}&#xd;
+</stringProp>
+                      <stringProp name="Argument.metadata">=</stringProp>
+                    </elementProp>
+                  </collectionProp>
+                </elementProp>
+              </HTTPSamplerProxy>
+              <hashTree>
+                <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="generate request parameters">
+                  <stringProp name="scriptLanguage">groovy</stringProp>
+                  <stringProp name="parameters"></stringProp>
+                  <stringProp name="filename"></stringProp>
+                  <stringProp name="cacheKey">true</stringProp>
+                  <stringProp name="script">import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+
+// Generation time
+def nowUtc = ZonedDateTime.now(java.time.ZoneOffset.UTC)
+def timeStr = nowUtc.format(DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&apos;T&apos;HH:mm:ss&apos;Z&apos;&quot;))
+vars.put(&quot;deposit_blockchain_time&quot;, timeStr)
+
+def currency_precision = vars.get(&quot;currency_precision&quot;).toInteger() ?: 2  // Get currency_precision default to 2
+def lower_limit = vars.get(&quot;deposit_lower_limit&quot;).toInteger() ?: 0	// Get lower limit for the random digit, default to 0
+def upper_limit = vars.get(&quot;deposit_upper_limit&quot;).toInteger() ?: 9	// Get upper limit for the random digit, default to 9
+
+// Generate the random digit in the [lower_limit, upper_limit] range
+def rand_digit = (lower_limit + new Random().nextInt(upper_limit - lower_limit + 1)).toString()
+
+// Build the amount string
+def amount_str = &quot;0.&quot; + &quot;0&quot; * (currency_precision - 2) + rand_digit
+
+// Store it in a JMeter variable and as response data
+vars.put(&quot;deposit_amount&quot;, amount_str)
+
+// Generate transaction_hash
+def digest = java.security.MessageDigest.getInstance(&quot;SHA-256&quot;)
+def hash_bytes = digest.digest(timeStr.bytes)
+def hash_hex = hash_bytes.encodeHex().toString()
+vars.put(&quot;deposit_transaction_hash&quot;, hash_hex)
+
+// Generate trace_id
+def last_3_digits = (System.currentTimeMillis() % 1000).toString()
+vars.put(&apos;deposit_trace_id&apos;, last_3_digits)</stringProp>
+                </JSR223PreProcessor>
+                <hashTree/>
+                <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="[Optional] Response Assertion - OK" enabled="true">
+                  <collectionProp name="Asserion.test_strings">
+                    <stringProp name="3548">ok</stringProp>
+                  </collectionProp>
+                  <stringProp name="Assertion.custom_message"></stringProp>
+                  <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
+                  <boolProp name="Assertion.assume_success">false</boolProp>
+                  <intProp name="Assertion.test_type">16</intProp>
+                </ResponseAssertion>
+                <hashTree/>
+                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="[Mandatory] post_deposit_notification - Duration Assertion" enabled="true">
+                  <stringProp name="DurationAssertion.duration">${get_supported_currencies_median}</stringProp>
+                </DurationAssertion>
+                <hashTree/>
+              </hashTree>
+            </hashTree>
+            <IfController guiclass="IfControllerPanel" testclass="IfController" testname="post_withdrawal_request">
+              <stringProp name="IfController.condition">${__jexl3(&quot;${execute_post_withdrawal_request}&quot; == &quot;true&quot;)}</stringProp>
+              <boolProp name="IfController.evaluateAll">false</boolProp>
+              <boolProp name="IfController.useExpression">true</boolProp>
+            </IfController>
+            <hashTree>
+              <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="post_withdrawal_request">
+                <stringProp name="HTTPSampler.path">https://${test_env_url}/${api_group_core}/api/v1/wallet/withdrawal</stringProp>
+                <stringProp name="HTTPSampler.method">POST</stringProp>
+                <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+                <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                  <collectionProp name="Arguments.arguments">
+                    <elementProp name="" elementType="HTTPArgument">
+                      <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                      <stringProp name="Argument.value">{&#xd;
+	&quot;amount&quot;: &quot;${withdrawal_amount}&quot;,&#xd;
+	&quot;currency&quot;: &quot;${currency}&quot;,&#xd;
+	&quot;address&quot;: &quot;${deposit_address}&quot;,&#xd;
+	&quot;request_id&quot;: &quot;${new_withdrawal_request_id}&quot;,&#xd;
+	&quot;wallet_id&quot;: ${wallet_id},&#xd;
+	&quot;blockchain&quot;: &quot;${blockchain}&quot;&#xd;
+}</stringProp>
+                      <stringProp name="Argument.metadata">=</stringProp>
+                    </elementProp>
+                  </collectionProp>
+                </elementProp>
+              </HTTPSamplerProxy>
+              <hashTree>
+                <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="generate request parameters">
+                  <stringProp name="scriptLanguage">groovy</stringProp>
+                  <stringProp name="parameters"></stringProp>
+                  <stringProp name="filename"></stringProp>
+                  <stringProp name="cacheKey">true</stringProp>
+                  <stringProp name="script">import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+
+def temp_request_id = java.util.UUID.randomUUID().toString()
+
+vars.put(&quot;new_withdrawal_request_id&quot;, temp_request_id)
+
+//def currency_precision = vars.get(&apos;currency_precision&apos;)?.toInteger() ?: 2  // Get currency_precision default to 2
+def currency_precision = 2
+def lower_limit = vars.get(&apos;deposit_lower_limit&apos;)?.toInteger() ?: 0	// Get lower limit for the random digit, default to 0
+def upper_limit = vars.get(&apos;deposit_upper_limit&apos;)?.toInteger() ?: 9	// Get upper limit for the random digit, default to 9
+
+// Generate the random digit in the [lower_limit, upper_limit] range
+def rand_digit = (lower_limit + new Random().nextInt(upper_limit - lower_limit + 1)).toString()
+
+// Build the amount string
+def amount_str = &quot;0.&quot; + &quot;0&quot; * (currency_precision - 1) + rand_digit
+
+// Store it in a JMeter variable and as response data
+vars.put(&apos;withdrawal_amount&apos;, amount_str)</stringProp>
+                </JSR223PreProcessor>
+                <hashTree/>
+                <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="get trace_id" enabled="true">
+                  <stringProp name="JSONPostProcessor.referenceNames">trace_id</stringProp>
+                  <stringProp name="JSONPostProcessor.jsonPathExprs">$.trace_id</stringProp>
+                  <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+                  <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+                </JSONPostProcessor>
+                <hashTree/>
+                <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="[Optional] JSON Assertion - message" enabled="true">
+                  <stringProp name="JSON_PATH">$.message</stringProp>
+                  <stringProp name="EXPECTED_VALUE">Withdrawal received successfully</stringProp>
+                  <boolProp name="JSONVALIDATION">true</boolProp>
+                  <boolProp name="EXPECT_NULL">false</boolProp>
+                  <boolProp name="INVERT">false</boolProp>
+                  <boolProp name="ISREGEX">false</boolProp>
+                </JSONPathAssertion>
+                <hashTree/>
+                <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="[Mandatory] post_withdrawal_request - Duration Assertion" enabled="true">
+                  <stringProp name="DurationAssertion.duration">${post_withdrawal_request_median}</stringProp>
+                </DurationAssertion>
+                <hashTree/>
+              </hashTree>
+            </hashTree>
+            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="iteration delay - normal delay">
+              <intProp name="ActionProcessor.action">1</intProp>
+              <intProp name="ActionProcessor.target">0</intProp>
+              <stringProp name="ActionProcessor.duration">${iteration_delay_ms}</stringProp>
+            </TestAction>
+            <hashTree/>
+          </hashTree>
+          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="on unsuccessful post_wallet_create">
+            <stringProp name="IfController.condition">${__jexl3(&quot;${has_post_create_wallet_error}&quot;.trim() == &quot;true&quot;)}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
+          <hashTree>
+            <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="failed_post_create_wallet" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script">def delay_ms = vars.get(&apos;post_create_wallet_failure_delay_ms&apos;)
+
+def message = &quot;&quot;&quot;
+post_create_wallet failed to create new wallet.
+Skipping the following API calls that depend on post_create_wallet:
+- post_generate_deposit_address
+- get_deposit_addresses
+- post_deposit_notification
+- post_withdrawal_request
+Pausing for (ms): ${delay_ms}
+&quot;&quot;&quot;.trim()
+
+SampleResult.setResponseData(message, &quot;UTF-8&quot;)
+SampleResult.setResponseCode(&quot;200&quot;)</stringProp>
+            </JSR223Sampler>
+            <hashTree/>
+            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="iteration delay - long delay" enabled="true">
+              <intProp name="ActionProcessor.action">1</intProp>
+              <intProp name="ActionProcessor.target">0</intProp>
+              <stringProp name="ActionProcessor.duration">${post_create_wallet_failure_delay_ms}</stringProp>
+            </TestAction>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+      </hashTree>
+      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Test Fragment - Generate access token" enabled="false"/>
+      <hashTree>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Set access_token manually">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">SampleResult.setIgnore()
+
+def temp_tron_token = vars.get(&quot;tron_token_override&quot;)
+vars.put(&quot;tron_token&quot;, temp_tron_token)</stringProp>
+        </JSR223Sampler>
+        <hashTree/>
+        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="Run if tron_token_override is not available">
+          <stringProp name="IfController.condition">${__jexl3(&quot;${tron_token_override}&quot; == &quot;&quot; || &quot;${tron_token_override}&quot; == &quot;1&quot;)}</stringProp>
+          <boolProp name="IfController.evaluateAll">false</boolProp>
+          <boolProp name="IfController.useExpression">true</boolProp>
+        </IfController>
+        <hashTree>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="generate access token - tron">
+            <stringProp name="HTTPSampler.path">https://${service_m2m_auth_url}/oauth2/token</stringProp>
+            <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="grant_type" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">client_credentials</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">grant_type</stringProp>
+                </elementProp>
+                <elementProp name="client_id" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">${client_id}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">client_id</stringProp>
+                </elementProp>
+                <elementProp name="client_secret" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">${client_secret}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">client_secret</stringProp>
+                </elementProp>
+                <elementProp name="scope" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">TronProcessorResourceService/processor_api</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">scope</stringProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Get tron_token">
+              <stringProp name="JSONPostProcessor.referenceNames">tron_token</stringProp>
+              <stringProp name="JSONPostProcessor.jsonPathExprs">$.access_token</stringProp>
+              <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+              <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            </JSONPostProcessor>
+            <hashTree/>
+            <ResultAction guiclass="ResultActionGui" testclass="ResultAction" testname="Result Status Action Handler" enabled="true">
+              <intProp name="OnError.action">4</intProp>
+            </ResultAction>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+      </hashTree>
+      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Test Fragment - Get properties" enabled="false"/>
+      <hashTree>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="get properties">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">SampleResult.setIgnore()
+
+vars.put(&quot;tron_token&quot;, props.get(&quot;tron_token&quot;))</stringProp>
+        </JSR223Sampler>
+        <hashTree/>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="overwrite execute flags with props">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">SampleResult.setIgnore()
+
+// Override execute flags from CSV with props value if given
+vars.entrySet().each { entry -&gt;
+    def var_name = entry.key
+    if (var_name.startsWith(&quot;execute_&quot;)) {
+        def prop_value = props.get(var_name)
+        if (prop_value != null) {
+            vars.put(var_name, prop_value)
+            log.info(&quot;${var_name}: Override as ${prop_value}&quot;)
+        } else {
+            log.info(&quot;${var_name}: ${entry.value}&quot;)
+        }
+    }
+}</stringProp>
+        </JSR223Sampler>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

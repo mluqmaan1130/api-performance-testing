@@ -1,0 +1,6 @@
+get_supported_currencies_median,100
+post_create_wallet_median,100
+post_generate_deposit_address_median,100
+post_withdrawal_request_median,100
+get_deposit_addresses_median,100
+post_withdrawal_notification_median,100

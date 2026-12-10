@@ -1,0 +1,253 @@
+name: Testable.io V2 Scheduled - Core 
+
+run-name: "Daily Cron - Core V2 [${{ github.event.inputs.environment || 'staging + production' }}]"
+
+on:
+  schedule:
+    - cron: "0 22 * * 0-4" # Weekdays at 6AM MYT (Mon-Fri, UTC+8)
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to run (select 'others' to use custom conf_id)"
+        required: true
+        default: "both"
+        type: choice
+        options:
+          - staging
+          - production
+          - both
+          - others
+      conf_id:
+        description: "Comma-separated config IDs (e.g. 24652,26285). Required when environment=others; appended to defaults for staging/production/both."
+        required: false
+        type: string
+
+env:
+  SLACK_STAGING_CHANNEL_ID: "C09T8D25R25"
+  SLACK_PRODUCTION_CHANNEL_ID: "C0BG560LAMU"
+  SLACK_NOTIFY_TAG: "S0813KS4VL0"
+
+jobs:
+  setup:
+    runs-on:
+      group: github-hosted-testim
+    if: |
+      github.ref == 'refs/heads/master'
+    outputs:
+      matrix: ${{ steps.build_matrix.outputs.matrix }}
+    steps:
+      - name: Build job matrix
+        id: build_matrix
+        env:
+          ENV_INPUT: ${{ github.event.inputs.environment || 'both' }}
+          CONF_ID_INPUT: ${{ github.event.inputs.conf_id }}
+        run: |
+          case "$ENV_INPUT" in
+            staging)
+              BASE='[{"conf_id":"24652","config_name":"Core V2 Staging","environment":"staging"}]' ;;
+            production)
+              BASE='[{"conf_id":"26285","config_name":"Core V2 Production","environment":"production"}]' ;;
+            others)
+              if [ -z "$CONF_ID_INPUT" ]; then
+                echo "❌ conf_id is required when environment=others"
+                exit 1
+              fi
+              BASE='[]' ;;
+            *)
+              BASE='[{"conf_id":"24652","config_name":"Core V2 Staging","environment":"staging"},{"conf_id":"26285","config_name":"Core V2 Production","environment":"production"}]' ;;
+          esac
+
+          if [ -n "$CONF_ID_INPUT" ]; then
+            CUSTOM=$(echo "$CONF_ID_INPUT" | tr ',' '\n' | tr -d ' ' | \
+              jq -R '{conf_id: ., config_name: "Custom", environment: "custom"}' | jq -s '.')
+            COMBINED=$(echo "$BASE" | jq -c --argjson custom "$CUSTOM" '. + $custom')
+          else
+            COMBINED="$BASE"
+          fi
+
+          echo "matrix=$(echo "{\"include\":${COMBINED}}")" >> "$GITHUB_OUTPUT"
+
+  testable-run:
+    needs: setup
+    runs-on:
+      group: github-hosted-testim
+    strategy:
+      matrix: ${{ fromJson(needs.setup.outputs.matrix) }}
+      fail-fast: false
+    env:
+      CONF_ID: ${{ matrix.conf_id }}
+      CONFIG_NAME: ${{ matrix.config_name }}
+      ENVIRONMENT: ${{ matrix.environment }}
+    steps:
+      - name: 🧰 Checkout
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: 🤖 Run test, rerun & compare on failure
+        id: ci_execution
+        env:
+          TESTABLE_API_KEY: ${{ secrets.TESTABLE_API_KEY }}
+          SLACK_BOT_TOKEN: ${{ secrets.AUTO_OPS_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ matrix.environment == 'production' && env.SLACK_PRODUCTION_CHANNEL_ID || env.SLACK_STAGING_CHANNEL_ID }}
+          SLACK_NOTIFY_TAG: ${{ env.SLACK_NOTIFY_TAG }}
+        run: |
+          echo "🤖 Running $CONFIG_NAME test (conf_id: $CONF_ID)."
+
+          EXIT_CODE=0
+          node scripts/testable-runner.js \
+            --conf-id "$CONF_ID" \
+            --environment "$ENVIRONMENT" \
+            --tag "$CONFIG_NAME" \
+            --note "GitHub Daily CRON" \
+            --github-run-url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            || EXIT_CODE=$?
+
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            echo "❌ CI runner exited with code $EXIT_CODE"
+            exit $EXIT_CODE
+          fi
+
+      - name: 📤 Prepare environment result artifact
+        if: always()
+        run: |
+          mkdir -p /tmp/run_result_out
+          if [ -f /tmp/testable-run-result.json ]; then
+            cp /tmp/testable-run-result.json /tmp/run_result_out/run_result.json
+          else
+            echo "No result manifest was produced; report generation will be skipped for ${CONFIG_NAME}."
+          fi
+
+      - name: 📤 Upload environment result artifact
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        with:
+          name: run_result_${{ matrix.conf_id }}
+          path: /tmp/run_result_out/run_result.json
+          if-no-files-found: ignore
+
+  collect-ids:
+    needs: testable-run
+    if: always() && needs.testable-run.result != 'skipped'
+    runs-on:
+      group: github-hosted-testim
+    outputs:
+      matrix: ${{ steps.build_matrix.outputs.matrix }}
+      has_reports: ${{ steps.build_matrix.outputs.has_reports }}
+    steps:
+      - name: Download all environment result artifacts
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          pattern: run_result_*
+          path: /tmp/run_results
+          merge-multiple: false
+
+      - name: Build generate matrix
+        id: build_matrix
+        run: |
+          echo "📂 Downloaded artifact structure:"
+          find /tmp/run_results -type f || echo "(no files found)"
+
+          MAPFILES=$(find /tmp/run_results -name "run_result.json")
+          if [ -z "$MAPFILES" ]; then
+            COMBINED='[]'
+          else
+            COMBINED=$(echo "$MAPFILES" | xargs jq -s 'map({
+              conf_id: .confId,
+              config_name: .configName,
+              environment: .environment,
+              final_verdict: .finalVerdict,
+              initial_exec_id: (.initial.executionId // ""),
+              rerun_exec_id: (.rerun.executionId // ""),
+              artifact_name: ("run_result_" + .confId)
+            })' 2>/dev/null || echo '[]')
+          fi
+          echo "🔍 Combined environment results: $COMBINED"
+          COUNT=$(echo "$COMBINED" | jq 'length')
+          echo "🔢 Total environment results found: $COUNT"
+          if [ "$COUNT" = "0" ]; then
+            echo "has_reports=false" >> "$GITHUB_OUTPUT"
+            echo "matrix={\"include\":[]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_reports=true" >> "$GITHUB_OUTPUT"
+            echo "matrix=$(echo "{\"include\":$(echo "$COMBINED" | jq -c '.')}")" >> "$GITHUB_OUTPUT"
+          fi
+
+  generate-and-upload:
+    needs: collect-ids
+    if: always() && needs.collect-ids.outputs.has_reports == 'true'
+    runs-on:
+      group: github-hosted-testim
+    strategy:
+      matrix: ${{ fromJson(needs.collect-ids.outputs.matrix) }}
+      fail-fast: false
+    env:
+      CONF_ID: ${{ matrix.conf_id }}
+      CONFIG_NAME: ${{ matrix.config_name }}
+      ENVIRONMENT: ${{ matrix.environment }}
+      FINAL_VERDICT: ${{ matrix.final_verdict }}
+      INITIAL_EXEC_ID: ${{ matrix.initial_exec_id }}
+      RERUN_EXEC_ID: ${{ matrix.rerun_exec_id }}
+    steps:
+      - name: 🧰 Checkout
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+
+      - name: 📥 Download environment result manifest
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: /tmp/run_result
+
+      - name: 📊 Generate combined HTML report
+        run: |
+          mkdir -p reports
+          ENV_PREFIX=$(echo "$ENVIRONMENT" | tr '[:upper:] ' '[:lower:]_')
+          REPORT_NAME="core_v2_${ENV_PREFIX}_daily_report"
+          node scripts/testable-combined-report.js /tmp/run_result/run_result.json
+          echo "report_name=$REPORT_NAME" >> "$GITHUB_OUTPUT"
+        id: generate
+
+      - name: 📎 Upload HTML report
+        id: upload_artifact
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
+        with:
+          name: ${{ steps.generate.outputs.report_name }}
+          path: reports/${{ steps.generate.outputs.report_name }}.html
+          retention-days: 14
+          archive: false
+
+      - name: 🔗 Add report link to Slack verdict
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.AUTO_OPS_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ matrix.environment == 'production' && env.SLACK_PRODUCTION_CHANNEL_ID || env.SLACK_STAGING_CHANNEL_ID }}
+          REPORT_URL: ${{ steps.upload_artifact.outputs.artifact-url }}
+        run: node scripts/testable-slack-report-link.js /tmp/run_result/run_result.json "$REPORT_URL"
+
+      - name: 📋 Write job summary
+        if: always()
+        env:
+          ARTIFACT_URL: ${{ steps.upload_artifact.outputs.artifact-url }}
+        run: |
+          {
+            echo "## 🤖 Test Report: ${CONFIG_NAME} — ${FINAL_VERDICT^^}"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| **Config** | ${CONFIG_NAME} (conf_id: \`${CONF_ID}\`) |"
+            echo "| **Initial execution** | \`${INITIAL_EXEC_ID}\` |"
+            if [ -n "$RERUN_EXEC_ID" ]; then
+              echo "| **Rerun execution** | \`${RERUN_EXEC_ID}\` |"
+            fi
+            echo "| **Final verdict** | **${FINAL_VERDICT^^}** |"
+            if [ -n "$ARTIFACT_URL" ]; then
+              echo "| **HTML Report** | [📥 View Report](${ARTIFACT_URL}) |"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

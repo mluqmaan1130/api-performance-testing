@@ -1,0 +1,11 @@
+execute_post_create_new_wallet,true
+execute_get_client_wallets,true
+execute_post_create_transactions,true
+execute_get_brands_transactions,true
+execute_get_wallets_id,true
+execute_post_wallets_id_transfer,true
+execute_post_wallets_id_transfer_cashier,true
+execute_post_wallets_id_transfer_platforms,true
+execute_patch_hold,true
+execute_get_exchange_rate,true
+execute_post_wallets_id_transfer_with_exchange_rate,true

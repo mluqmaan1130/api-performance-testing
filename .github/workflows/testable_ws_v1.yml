@@ -1,0 +1,154 @@
+name: Testable.io V1 Performance Tests
+
+run-name: ${{ github.event.inputs.test_suite }} - ${{ github.event.inputs.test_suite == 'P2P_V2' && 'api-core.example.com' || github.event.inputs.test_env }} - ${{ github.event.inputs.tag_version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_suite: 
+        description: 'Test suite:'
+        default: 'BE_REGRESSION'
+        required: true
+        type: choice
+        options:
+          - BE_REGRESSION
+          - TMB
+          - BE_REST
+      
+      test_env:
+        description: 'Test environment : QA "qa66.example.dev" || PROD "green.examplews.com":'
+        default: 'qa66.example.dev'
+        required: true
+        type: string
+          
+      tag_version:
+        description: 'BE TAG version:'
+        default: 'V20250000_0'
+        required: true
+        type: string
+
+jobs:
+  prerequisite:
+    runs-on:
+      group: github-hosted-testim
+    steps:
+      - name: 🧰 Checkout
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - name: 🧪 Check qa-script-runner-service Health
+        env:
+          USERNAME: ${{ secrets.EVENTS_USERNAME }}
+          PASSWORD: ${{ secrets.EVENTS_PASSWORD }}
+          QA_ENV: ${{ github.event.inputs.test_env }}
+        run: |
+          if [[ "$QA_ENV" == *"example.dev"* ]]; then
+            API_URL="https://$QA_ENV/qa-script-runner-service/execute"
+            RANDOM_EMAIL="testable+$(date +%s%N | shasum -a 256 | head -c 8)@example.com"
+            PAYLOAD="{\"script_name\": \"create_account.pl\",\"args\": [\"$RANDOM_EMAIL\", \"Abcd1234\", \"CR\", \"id\", \"USD\", \"--authenticated\"]}"
+            RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" \
+              -u "$USERNAME:$PASSWORD" \
+              -H "Content-Type: application/json" \
+              -X POST "$API_URL" \
+              -d "$PAYLOAD")
+            
+            echo "API response status code: $RESPONSE"
+            
+            if [ "$RESPONSE" -eq 200 ]; then
+              echo "qa-script-runner-service is healthy! $RANDOM_EMAIL created."
+            else
+              echo "Prerequisite API check failed with status code $RESPONSE"
+              exit 1
+            fi
+          else
+            echo "Skipping prerequisite API check as QA box env is not selected!"
+          fi
+  testable:
+    needs: prerequisite
+    runs-on:
+      group: github-hosted-testim
+    env:
+      INPUT_TEST_SUITE: ${{ github.event.inputs.test_suite }}
+      INPUT_TEST_ENV: ${{ github.event.inputs.test_env }}
+      INPUT_TAG_VERSION: ${{ github.event.inputs.tag_version }}
+    steps:
+      - name: 🧰 Checkout
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+
+      - name: 🧪 Running Test
+        id: run_test
+        env:
+          TESTABLE_API_KEY: ${{ secrets.TESTABLE_API_KEY }}
+          TEST_SUITE: ${{ env.INPUT_TEST_SUITE }}
+          TEST_ENV: ${{ env.INPUT_TEST_ENV }}
+          TEST_TAG: ${{ env.INPUT_TAG_VERSION }}
+        run: |
+          declare -A TEST_MAP=(
+            ["BE_REGRESSION"]="public/qxkaiekxeg"
+            ["BE_REST"]="public/nsorqviakf"
+            ["P2P_V2"]="public/gothvtimot"
+            ["TMB"]="public/asfkugjxin"
+          )
+          
+          TEST_ID=${TEST_MAP[$TEST_SUITE]}
+          # Trigger the test on Testable
+          RESPONSE=$(curl -X POST "https://api.testable.io/$TEST_ID" \
+            -H "Authorization: Bearer $TESTABLE_API_KEY" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            -d "test_env_url=$TEST_ENV")
+
+          # Extract the run ID from the response
+          RUN_ID=$(echo "$RESPONSE" | jq -r '.id')
+          echo "Triggered Testable test with run ID: $RUN_ID"
+
+          # Monitor the test execution
+          RUN_STATUS="null"
+          while [ "$RUN_STATUS" != "true" ]; do
+            # Check the status of the test run
+            STATUS_RESPONSE=$(curl -X GET "https://api.testable.io/executions/$RUN_ID" \
+              -H "X-Testable-Key: $TESTABLE_API_KEY")
+            RUN_STATUS=$(echo "$STATUS_RESPONSE" | jq -r '.completed')
+            echo "Current test completion status: $RUN_STATUS"
+
+            # Exit the loop if the test finishes
+            if [ "$RUN_STATUS" == "true" ]; then
+              echo "Test run completed."
+              break
+            else
+              echo "Test is still in progress..."
+            fi
+            sleep 10
+          done
+
+          # Add tag to test result
+          TAG_RESPONSE=$(curl -s -X POST "https://api.testable.io/executions/$RUN_ID/tags" \
+            -H "X-Testable-Key: $TESTABLE_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"names\":[\"$TEST_SUITE\"]}")
+          echo "Testable result updated with tag: $TEST_SUITE"
+
+          # Add note to test result
+          NOTE_RESPONSE=$(curl -s -X POST "https://api.testable.io/executions/$RUN_ID/notes" \
+            -H "X-Testable-Key: $TESTABLE_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"contents\":\"$TEST_TAG\", \"noteType\":\"Description\"}")
+          echo "Testable result updated with note: $TEST_TAG"
+
+          # Fetch final results
+          TEST_SUCCESS=$(echo "$STATUS_RESPONSE" | jq -r '.success')
+          echo "Test run success status: $TEST_SUCCESS"
+
+          # Display in summary section
+          EXIT_STATUS=0
+          if [ "$TEST_SUCCESS" = "true" ]; then
+            echo "### Testable results - ✅ Passed" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "### Testable results - ❌ Failed" >> $GITHUB_STEP_SUMMARY
+            EXIT_STATUS=1
+          fi
+
+          echo "- Test suite: $TEST_SUITE" >> $GITHUB_STEP_SUMMARY
+          echo "- Test environment: $TEST_ENV" >> $GITHUB_STEP_SUMMARY
+          echo "- Test tag: $TEST_TAG" >> $GITHUB_STEP_SUMMARY
+
+          echo "### [View testable report](https://a.testable.io/results/$RUN_ID)" >> $GITHUB_STEP_SUMMARY
+
+          exit $EXIT_STATUS

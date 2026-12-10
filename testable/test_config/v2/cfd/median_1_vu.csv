@@ -1,0 +1,16 @@
+get_accounts_balance_median,100
+get_accounts_transactions_median,100
+get_accounts_transaction_id_median,100
+get_accounts_median,100
+get_accounts_id_median,100
+post_accounts_median,100
+post_accounts_transfer_median,100
+post_accounts_update_password_median,100
+post_accounts_batch_update_password_median,100
+get_open_positions_median,100
+post_accounts_update_group_median,100
+post_accounts_update_email_median,100
+post_accounts_archive_median,100
+post_accounts_restore_median,100
+post_accounts_disable_trading_median,100
+post_accounts_enable_trading_median,100

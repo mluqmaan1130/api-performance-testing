@@ -1,0 +1,11 @@
+post_create_new_wallet_median,100
+get_client_wallets_median,100
+post_create_transactions_median,100
+get_brands_transactions_median,100
+get_wallets_id_median,100
+post_wallets_id_transfer_median,100
+post_wallets_id_transfer_cashier_median,100
+post_wallets_id_transfer_platforms_median,100
+patch_hold_median,100
+get_exchange_rate_median,100
+post_wallets_id_transfer_with_exchange_rate_median,100

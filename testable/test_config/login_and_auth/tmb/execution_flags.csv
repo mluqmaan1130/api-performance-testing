@@ -1,0 +1,8 @@
+execute_tmb_flow,true
+execute_get_authorize,true
+execute_post_authorize,true
+execute_get_sessions_active,true
+
+execute_hydra_flow,false
+
+execute_logout,true
